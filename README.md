@@ -1,4 +1,4 @@
-# L09 Class Exercise: Full-Stack on Cloudflare
+# L10 Class Exercise: Full-Stack on Cloudflare
 
 A small restaurant that runs in the cloud. The public site shows a menu, and each dish has a button that asks "Does it contain nuts?" The question goes to the chef, a Cloudflare Worker, and the answer appears next to the dish.
 
