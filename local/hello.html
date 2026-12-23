@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside my laptop</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center;
+         padding: 24px; background: #12312b; color: #fff; font-family: system-ui, sans-serif; }
+  h1 { font-size: 2rem; margin: 0 0 16px; }
+  #time { font-size: 3rem; font-variant-numeric: tabular-nums; margin: 0; }
+</style>
+</head>
+<body>
+<h1>You are now inside my laptop</h1>
+<p id="time"></p>
+<script>
+  const show = () => { document.getElementById("time").textContent = new Date().toLocaleTimeString("he-IL"); };
+  show();
+  setInterval(show, 1000);
+</script>
+</body>
+</html>

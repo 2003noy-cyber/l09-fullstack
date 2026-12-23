@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הסוכן שלי</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f6f4; color: #16302a; font: 18px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: 0; }
+  h2 { font-size: 1.3rem; margin: 36px 0 8px; }
+  p { margin: 8px 0; }
+  .who { color: #47635b; }
+  ul { margin: 0; padding-inline-start: 22px; }
+  .menu { list-style: none; padding: 0; }
+  .menu li { padding: 14px 0; border-top: 1px solid #cbd8d2; }
+  .row { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: #17604e; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  button:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; }
+  .answer { font-weight: 600; }
+  .answer:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>הסוכן שלי</h1>
+  <p class="who" id="who"></p>
+
+  <h2>מה הסוכן יעשה</h2>
+  <p id="mission"></p>
+
+  <h2>שלושה כלים שהוא צריך</h2>
+  <ul id="tools"></ul>
+
+  <h2>התפריט</h2>
+  <ul class="menu" id="menu"></ul>
+</main>
+
+<script>
+  // ===== EDIT ONLY THIS BLOCK =====
+  const NICKNAME = "נוי";
+  const FIELD = "ניהול טכנולוגיה";
+  const MISSION = "הסוכן יסכם מאמרים בניהול טכנולוגיה ויעזור ללמוד לבוחן.";
+  const TOOLS = ["קריאת מאמרים מקובצי PDF", "חיפוש מושגים בסיכומי הקורס", "יצירת שאלות תרגול לבוחן"];
+  const WORKER_URL = "https://chef-kitchen.2003noy.workers.dev";
+  // ================================
+
+  const DISHES = { 1: "עוגת גזר", 2: "סלט ירקות", 3: "פסטה ברוטב פסטו" };
+
+  document.getElementById("who").textContent = `${NICKNAME} · ${FIELD}`;
+  document.getElementById("mission").textContent = MISSION;
+  for (const tool of TOOLS) {
+    const li = document.createElement("li");
+    li.textContent = tool;
+    document.getElementById("tools").append(li);
+  }
+
+  for (const [id, name] of Object.entries(DISHES)) {
+    const li = document.createElement("li");
+    li.innerHTML = '<div class="row"><span></span><button type="button">יש בזה אגוזים?</button></div><p class="answer" role="status"></p>';
+    li.querySelector("span").textContent = name;
+    const button = li.querySelector("button");
+    const answer = li.querySelector(".answer");
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      answer.textContent = "שואלים את השף…";
+      try {
+        const response = await fetch(`${WORKER_URL.replace(/\/+$/, "")}/?dish=${id}`);
+        const data = await response.json();
+        answer.textContent = data.answer ?? data.error;
+      } catch (error) {
+        console.error(error);
+        answer.textContent = "המטבח לא ענה. פרטים ב-F12, בלשונית Console.";
+      }
+      button.disabled = false;
+    });
+    document.getElementById("menu").append(li);
+  }
+</script>
+</body>
+</html>
